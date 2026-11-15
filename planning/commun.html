@@ -581,33 +581,12 @@
 
     <div class="admin-footer-actions">
       <div class="footer-left-group">
-        <button onclick="resetTout()" class="btn-maintenance">
-          Don't touch me !
-        </button>
-        <button
-          onclick="reparerDonneesManuellement()"
-          class="btn-maintenance btn-repair"
-        >
-          🔧 Réparer les données
-        </button>
         <button
           onclick="sauvegarderConfigComplete()"
           class="btn-maintenance btn-save"
         >
           💾 Sauvegarder Config
         </button>
-        <button
-          onclick="document.getElementById('input-restaurer').click()"
-          class="btn-maintenance btn-restaur"
-        >
-          📂 Restaurer Config
-        </button>
-        <input
-          type="file"
-          id="input-restaurer"
-          onchange="restaurerConfigComplete(this)"
-          hidden=""
-        />
       </div>
       <button
         onclick="toggleHelp()"

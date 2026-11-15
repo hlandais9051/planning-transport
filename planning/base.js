@@ -8,6 +8,7 @@
 
   const SUPABASE_URL = "https://kjphjbqjovctdcmbhgtv.supabase.co";
   const SUPABASE_KEY = "sb_publishable_uzXs7ZvAFZ8FTixfDJnqew_YK33CKm2";
+  const LIMITE_BASE_MO = 500; // offre gratuite Supabase
 
   // Clés qui restent locales au navigateur (jamais envoyées en base)
   const LOCAL_ONLY =
@@ -721,6 +722,50 @@
     };
     majStatut("ok");
   }
+
+  // ---- Jauge d'occupation de la base (en bas à droite)
+  let jauge = null;
+  async function majJauge() {
+    if (!jauge || !sb) return;
+    const { data, error } = await sb.rpc("taille_base");
+    if (error || data === null || data === undefined) {
+      jauge.textContent = "💽 Base : indisponible";
+      jauge.style.color = "#666";
+      return;
+    }
+    const mo = Number(data) / 1048576;
+    const pct = (mo / LIMITE_BASE_MO) * 100;
+    jauge.textContent =
+      "💽 Base : " +
+      pct.toFixed(1).replace(".", ",") +
+      " % (" +
+      Math.round(mo) +
+      " Mo / " +
+      LIMITE_BASE_MO +
+      " Mo)";
+    jauge.style.color =
+      pct >= 80 ? "#dc3545" : pct >= 60 ? "#ff9800" : "#28a745";
+    jauge.style.fontWeight = pct >= 80 ? "bold" : "normal";
+  }
+  function creerJauge() {
+    jauge = document.createElement("div");
+    jauge.title = "Cliquez pour actualiser";
+    jauge.style.cssText =
+      "background:#fff;border:1px solid #ddd;border-radius:14px;padding:4px 12px;font:12px sans-serif;box-shadow:0 2px 6px rgba(0,0,0,.15);white-space:nowrap;cursor:pointer;margin-left:auto;";
+    jauge.textContent = "💽 Base : …";
+    jauge.onclick = majJauge;
+    const footer = document.querySelector(".admin-footer-actions");
+    const aide = footer && footer.querySelector(".btn-help-circle");
+    if (footer && aide) footer.insertBefore(jauge, aide);
+    else {
+      jauge.style.cssText +=
+        "position:fixed;bottom:10px;right:10px;z-index:9000;";
+      document.body.appendChild(jauge);
+    }
+    majJauge();
+    setInterval(majJauge, 10 * 60 * 1000); // actualisation toutes les 10 minutes
+  }
+
   function majStatut(etat) {
     const el = document.getElementById("base-statut");
     if (!el) return;
@@ -789,6 +834,7 @@
       await chargerScriptPrincipal();
       overlay.remove();
       creerBadge((data.session && data.session.user.email) || "");
+      creerJauge();
       // script.js a été chargé après les événements de chargement : on les rejoue
       document.dispatchEvent(new Event("DOMContentLoaded"));
       window.dispatchEvent(new Event("load"));
@@ -810,11 +856,6 @@
 
   // Fonctions utilisées par script.js
   window.baseLigneVide = (ligne) => ligneVide(ligne);
-  window.baseAttendreSynchro = () => envoyer();
-  window.baseViderTout = async () => {
-    localStorage.clear();
-    await envoyer();
-  };
 
   if (document.readyState === "loading")
     document.addEventListener("DOMContentLoaded", demarrer, { once: true });

@@ -915,19 +915,9 @@ th {
   opacity: 1;
   color: var(--rouge);
 }
-.btn-repair {
-  background-color: var(--noir-3);
-  color: white;
-  border: none;
-}
 .btn-save {
   background-color: var(--rouge);
   color: white;
-  border: none;
-}
-.btn-restaur {
-  background-color: #ffc107;
-  color: black;
   border: none;
 }
 .footer-left-group {
