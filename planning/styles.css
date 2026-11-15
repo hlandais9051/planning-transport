@@ -518,19 +518,19 @@ th {
 
 /* ---------- Largeurs de colonnes ---------- */
 .col-associe {
-  width: 5%;
-}
-.col-chantier {
-  width: 10%;
-}
-.col-date {
   width: 4%;
 }
+.col-chantier {
+  width: 7%;
+}
+.col-date {
+  width: 3%;
+}
 .col-matos {
-  width: 10%;
+  width: 7%;
 }
 .col-client {
-  width: 11%;
+  width: 8%;
 }
 .col-telephone {
   width: 6%;
@@ -538,7 +538,7 @@ th {
   line-height: 1.5;
 }
 .col-consigne {
-  width: 20%;
+  width: 33%;
 }
 .col-chauffeur {
   width: 7%;
@@ -550,7 +550,7 @@ th {
   width: 5%;
 }
 .col-nbon {
-  width: 5%;
+  width: 3%;
 }
 .col-heures {
   width: 3%;
